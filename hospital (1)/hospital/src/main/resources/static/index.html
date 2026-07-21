@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hospital Management System</title>
+
+    <style>
+        body{
+            font-family:Arial;
+            background:#f2f2f2;
+            text-align:center;
+        }
+
+        .container{
+            width:500px;
+            margin:auto;
+            background:white;
+            padding:20px;
+            margin-top:30px;
+            border-radius:10px;
+            box-shadow:0 0 10px gray;
+        }
+
+        input{
+            width:90%;
+            padding:10px;
+            margin:8px;
+        }
+
+        button{
+            padding:10px 20px;
+            background:green;
+            color:white;
+            border:none;
+            cursor:pointer;
+        }
+
+        table{
+            width:100%;
+            margin-top:20px;
+            border-collapse:collapse;
+        }
+
+        table,th,td{
+            border:1px solid black;
+            padding:10px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Hospital Management System</h2>
+
+<input type="text" id="name" placeholder="Patient Name">
+
+<input type="number" id="age" placeholder="Age">
+
+<input type="text" id="gender" placeholder="Gender">
+
+<input type="text" id="disease" placeholder="Disease">
+
+<input type="text" id="phone" placeholder="Phone Number">
+
+<br><br>
+
+<button onclick="addPatient()">Add Patient</button>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+<th>Name</th>
+<th>Age</th>
+<th>Gender</th>
+<th>Disease</th>
+<th>Phone</th>
+
+</tr>
+
+</thead>
+
+<tbody id="patients">
+
+</tbody>
+
+</table>
+
+</div>
+
+<script>
+
+loadPatients();
+
+function addPatient(){
+
+let patient={
+
+name:document.getElementById("name").value,
+age:document.getElementById("age").value,
+gender:document.getElementById("gender").value,
+disease:document.getElementById("disease").value,
+phone:document.getElementById("phone").value
+
+};
+
+fetch("http://localhost:8080/add",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify(patient)
+
+})
+
+.then(res=>res.json())
+
+.then(data=>{
+
+alert("Patient Added Successfully");
+
+loadPatients();
+
+});
+
+}
+
+function loadPatients(){
+
+fetch("http://localhost:8080/patients")
+
+.then(res=>res.json())
+
+.then(data=>{
+
+let rows="";
+
+data.forEach(p=>{
+
+rows+=`
+<tr>
+<td>${p.id}</td>
+<td>${p.name}</td>
+<td>${p.age}</td>
+<td>${p.gender}</td>
+<td>${p.disease}</td>
+<td>${p.phone}</td>
+</tr>
+`;
+
+});
+
+document.getElementById("patients").innerHTML=rows;
+
+});
+
+}
+
+</script>
+
+</body>
+</html>
